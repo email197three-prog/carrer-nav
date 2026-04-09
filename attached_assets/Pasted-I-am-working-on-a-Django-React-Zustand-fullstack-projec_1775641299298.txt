@@ -1,0 +1,88 @@
+I am working on a Django + React (Zustand) fullstack project called "Career Navigator". I need help fixing two critical issues in my assessment feature.
+
+CURRENT BEHAVIOR:
+
+1. When user clicks "Get My Career Matches":
+
+   * API call is made to /api/ml/predict/ and returns 200 OK
+   * But the response is NOT used
+   * UI shows "Assessment completed" toast
+   * User is redirected to homepage
+   * No career matches are displayed
+
+2. Dashboard issue:
+
+   * AI counselor conversations count increases correctly
+   * But assessment count remains 0 even after completing assessment
+
+ROOT PROBLEMS:
+
+* Frontend is not handling API response from /predict/
+* No navigation to results page
+* Backend likely not storing assessment attempts
+* Success toast is shown without verifying response
+
+WHAT I NEED YOU TO DO:
+
+=== FRONTEND FIXES ===
+
+1. Fix "Get My Career Matches" button handler:
+
+   * Call /api/ml/predict/ properly
+   * Store response data (career matches)
+   * Do NOT show success toast unless response contains valid data
+   * Redirect to a new route: /results
+
+2. Create Results Page:
+
+   * Display career matches from API response
+   * Show list of careers with basic info
+
+3. Use Zustand (or state) to store results:
+
+   * Persist results temporarily for navigation
+
+4. Fix incorrect redirect to homepage:
+
+   * Replace with navigate("/results")
+
+=== BACKEND FIXES ===
+
+5. Modify /api/ml/predict/ endpoint:
+
+   * Ensure it returns structured career data like:
+     {
+     "careers": [
+     {"name": "Software Engineer", "score": 0.92},
+     {"name": "Data Scientist", "score": 0.85}
+     ]
+     }
+
+6. Store assessment attempt in database:
+
+   * Create model if needed (AssessmentResult)
+   * Fields: user, score/result, timestamp
+   * Save entry whenever assessment is completed
+
+7. Create API endpoint:
+
+   * GET /api/assessment/count/
+   * Returns number of assessments taken by user
+
+=== DASHBOARD FIX ===
+
+8. Update dashboard frontend:
+
+   * Call /api/assessment/count/
+   * Display correct count instead of hardcoded 0
+
+=== IMPORTANT ===
+
+* Show exact code changes (React + Django)
+* Fix logic, not just UI
+* Remove fake success toast
+* Ensure JWT auth is used in all requests
+
+GOAL:
+Make full working flow:
+Assessment → Predict API → Store result → Navigate → Show career matches → Update dashboard count
